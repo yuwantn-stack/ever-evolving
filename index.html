@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chand Uncle - Life Explorer</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#FBF6EC; --paper:#FFFDF7; --ink:#1F1A14; --soft:#463B31; --maroon:#6B1D1D;
+  --saffron:#C2410C; --gold:#B7791F; --line:#D9C9AE; --sea:#DCEBF0; --land:#EFE3CB; --ice:#CFE8F3; --card:#F6ECDA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.6 "Iowan Old Style",Palatino,Georgia,serif;-webkit-text-size-adjust:100%}
+.gu{font-family:"Gujarati Sangam MN","Noto Serif Gujarati","Shruti",serif}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 56px}
+.stamp{font:16px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);margin:0}
+.hero{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:center;margin-top:14px}
+.hero img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:6px solid var(--paper);box-shadow:0 2px 14px rgba(60,40,20,.18);display:block}
+h1{font-size:clamp(27px,6.4vw,40px);line-height:1.18;margin:0;color:var(--maroon)}
+h1 .gu{display:block;font-size:clamp(22px,5vw,30px);color:var(--ink);margin-bottom:4px}
+.lede{font-size:clamp(18px,3.4vw,21px);line-height:1.5;margin:10px 0 0;max-width:820px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.facts li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:16px;line-height:1.4}
+.walkhead{font:700 16px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);letter-spacing:.05em;text-transform:uppercase;margin:22px 0 8px}
+.walk{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.walk a{display:flex;align-items:center;gap:8px;min-height:50px;height:100%;text-decoration:none;color:var(--maroon);background:var(--paper);border:2px solid var(--maroon);border-radius:12px;padding:6px 12px;font-size:17px;line-height:1.3}
+.walk a:hover,.walk a:focus-visible{background:var(--maroon);color:var(--paper)}
+.walk .n{font-weight:700;min-width:1.4em}
+.room{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start;scroll-margin-top:10px}
+.kicker{font:15px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);letter-spacing:.05em;text-transform:uppercase;margin:0}
+.room h2{font-size:clamp(25px,5.4vw,31px);line-height:1.2;margin:4px 0 10px;color:var(--maroon)}
+.room h2 .gu{display:block;font-size:clamp(21px,4.6vw,25px);color:var(--ink)}
+.room p{margin:0 0 12px}
+q{quotes:"\201C" "\201D"}
+.panel{background:var(--bg);border-left:5px solid var(--maroon);padding:12px 16px;border-radius:8px;margin-top:12px}
+.panel h3{margin:0 0 4px;font-size:21px;color:var(--maroon);line-height:1.3}
+.panel p{margin:0 0 8px}
+.panel p:last-child{margin-bottom:0}
+.src{font:15px/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);margin:10px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{font:inherit;font-size:17px;line-height:1.3;border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;border:2px solid var(--maroon);-webkit-tap-highlight-color:transparent}
+button.act{background:var(--maroon);color:var(--paper)}
+button.ghost{background:var(--paper);color:var(--maroon)}
+button.chip{background:var(--paper);color:var(--maroon);border-radius:999px;padding:6px 14px;min-height:40px}
+button.chip[aria-pressed="true"],button[role="tab"][aria-selected="true"]{background:var(--maroon);color:var(--paper)}
+button[role="tab"]{background:var(--paper);color:var(--maroon);border-radius:999px;padding:6px 14px;min-height:40px}
+button[disabled]{background:var(--land);color:var(--soft);border-color:#8A7A66;cursor:default}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nohold{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+svg.viz{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+img.still{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block;background:var(--card)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hidden{display:none !important}
+.quote{font-size:20px;line-height:1.5;margin:12px 0 0;padding:12px 16px;border-radius:10px;background:var(--card)}
+.quote .by{display:block;font-size:16px;color:var(--soft);margin-top:4px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.lessons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.lessons li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:17px;color:var(--maroon);font-weight:700}
+.opts{display:grid;gap:8px;margin:10px 0 0}
+.opts button{text-align:left;display:block;width:100%;font-size:17px}
+.opts .mark{display:block;font:700 15px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--maroon);margin-top:2px}
+button.picked{background:var(--card)}
+.stepbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stepbar button{min-width:44px;padding:6px 12px;border-radius:999px}
+.twin{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.card h4{margin:0 0 4px;font-size:19px;color:var(--maroon);line-height:1.3}
+.card p{margin:0 0 8px}
+.card p:last-child{margin-bottom:0}
+.card.empty{border-style:dashed}
+.bet{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.bet h3{margin:0;font-size:21px;line-height:1.3;color:var(--maroon)}
+.bet .when{font:15px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);margin:2px 0 8px}
+.bet .out{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.bet .out h4{margin:0 0 2px;font-size:16px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.tags li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:16px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
+.items button{padding:0;min-height:44px;font-size:16px;border-radius:8px}
+.items button.gone{background:var(--bg);border-style:dashed;border-color:#8A7A66;color:var(--soft)}
+.roomnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;font:16px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif}
+.roomnav a{color:var(--maroon);font-weight:700;display:inline-block;padding:10px 0;min-height:44px}
+.close{display:grid;gap:18px}
+.close .big{font-size:clamp(26px,6vw,40px);line-height:1.25;color:var(--maroon);margin:6px 0 4px}
+footer{margin-top:30px;font:16px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--soft);text-align:center}
+@media (min-width:900px){
+  .wrap{padding:14px 24px 56px}
+  .room{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;padding:26px 30px;margin-top:26px}
+  .room .full,.roomnav{grid-column:1/-1}
+  .twin{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .close{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+}
+@media (max-width:600px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:start}
+  .hero img{width:128px;height:128px}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px;font:18px/1.5 sans-serif">This page needs JavaScript to open the rooms.</p></noscript>
+<div class="wrap">
+<p class="stamp" id="stamp">12.12.26 01:08 PM | Chand Uncle - Life Explorer [v2]</p>
+
+<header class="hero">
+  <img src="assets/chand-uncle-profile.jpg" alt="Laxmichand Kenia" width="180" height="180">
+  <div>
+    <h1><span class="gu">લક્ષ્મીચંદ કુંવરજી કેનીયા</span>Laxmichand "Lax" Kunverji Kenia</h1>
+    <p class="lede">Born in Sadau, Kutch, in the first weeks of free India. An engineer who crossed an ocean for a degree and a wife, then came home. This is his life as he wrote it in "Ever Evolving": twelve rooms, about ten minutes. Tap, drag and choose.</p>
+    <ul class="facts">
+      <li>Born September 1947, Sadau, Kutch</li>
+      <li>Engineer, Walchand College, Sangli (1965–69)</li>
+      <li>Villanova University, USA (1969–72)</li>
+      <li>Married Premila, 27.01.1972</li>
+      <li>Home to Mumbai in 1981</li>
+      <li>Author, "Ever Evolving" (2025)</li>
+    </ul>
+  </div>
+</header>
+
+<p class="walkhead">The walk: pick any room</p>
+<ol class="walk" aria-label="The twelve rooms">
+  <li><a href="#r1"><span class="n">1</span>Sadau, Bombay, Baroi</a></li>
+  <li><a href="#r2"><span class="n">2</span>The ice</a></li>
+  <li><a href="#r3"><span class="n">3</span>Sell or share</a></li>
+  <li><a href="#r4"><span class="n">4</span>The tree that bowed</a></li>
+  <li><a href="#r5"><span class="n">5</span>What would you do?</a></li>
+  <li><a href="#r6"><span class="n">6</span>Stick to it</a></li>
+  <li><a href="#r7"><span class="n">7</span>Two places at once</a></li>
+  <li><a href="#r8"><span class="n">8</span>Ten days of silence</a></li>
+  <li><a href="#r9"><span class="n">9</span>Bets he made</a></li>
+  <li><a href="#r10"><span class="n">10</span>Giving back</a></li>
+  <li><a href="#r11"><span class="n">11</span>After December 2017</a></li>
+  <li><a href="#r12"><span class="n">12</span>Kutch, and the ones who follow</a></li>
+</ol>
+
+<!-- Room 1 -->
+<section class="room" id="r1">
+  <div>
+    <p class="kicker">Room 1 of 12 · about 45 seconds</p>
+    <h2><span class="gu">બારોઈથી મુંબઈ</span>Sadau, Bombay, Baroi</h2>
+    <p>Drag the traveller along the road, or tap a stop. Four stops, from the morning he was born to the school where he came first.</p>
+    <div class="panel" id="mapPanel" aria-live="polite"></div>
+    <div class="btns">
+      <button class="ghost" id="mapPrev" type="button">Previous stop</button>
+      <button class="act" id="mapNext" type="button">Next stop</button>
+    </div>
+    <p class="src">Book pages 5 to 9, and 11.</p>
+  </div>
+  <div>
+    <img class="still" id="stopImg" src="assets/s01.jpg" alt="" width="1400" height="933">
+    <svg class="viz" id="map" viewBox="0 0 600 420" role="img" aria-label="A road from Sadau in Kutch to Bombay, and back across the sea to Baroi" style="margin-top:12px">
+      <rect x="0" y="0" width="600" height="420" rx="14" fill="#DCEBF0"/>
+      <path d="M0 0 H400 C410 70 380 125 320 135 C250 145 190 128 120 150 C60 168 20 160 0 178 Z" fill="#EFE3CB"/>
+      <path d="M600 250 C570 262 545 295 532 325 C522 352 528 385 540 420 H600 Z" fill="#EFE3CB"/>
+      <text x="40" y="330" font-size="26" fill="#2F4A57" class="gu">અરબી સમુદ્ર</text>
+      <path id="route" d="M60 70 C110 200 300 310 565 345 C575 250 500 130 330 75" fill="none" stroke="#6B1D1D" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <g id="stopDots"></g>
+      <text x="26" y="44" font-size="26" fill="#1F1A14">Sadau</text>
+      <text x="270" y="44" font-size="26" fill="#1F1A14" class="gu">બારોઈ</text>
+      <text x="440" y="398" font-size="26" fill="#1F1A14" class="gu">મુંબઈ</text>
+      <g id="traveller" style="cursor:grab;touch-action:none">
+        <circle r="30" fill="#6B1D1D" fill-opacity="0.001"/>
+        <circle r="17" fill="#6B1D1D"/>
+        <circle r="7" fill="#FFFDF7"/>
+      </g>
+    </svg>
+  </div>
+  <nav class="roomnav" aria-label="Room links"><a href="#r2">Next room: The ice →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 2 -->
+<section class="room" id="r2">
+  <div>
+    <p class="kicker">Room 2 of 12 · about 40 seconds</p>
+    <h2><span class="gu">બરફનો પ્રસંગ</span>The ice in bare hands</h2>
+    <p>No fridge at home. Bapa sends his eldest boy next door for a slab of ice to cool the mango juice and the chaas. Hold the button to walk home. The ice melts whether you walk or not.</p>
+    <div class="btns">
+      <button class="act nohold" id="iceWalk" type="button">Hold to walk home</button>
+      <button class="ghost" id="iceSwitch" type="button">Switch hands</button>
+      <button class="ghost" id="iceReset" type="button">Start again</button>
+    </div>
+    <div class="panel" id="icePanel" aria-live="polite"><h3 id="iceH">Ice left: 100%</h3><p id="iceMsg">The ice shop is behind you. Home is ahead.</p></div>
+    <div class="hidden" id="iceLessons">
+      <p class="quote"><q>I took pride in carrying the melting ice ten minutes home without changing hands.</q><span class="by">Lax Kenia, on the slab of ice for his father</span></p>
+      <ul class="lessons"><li>Patience</li><li>Endurance</li><li>Bodily control</li></ul>
+      <p class="src" style="margin-top:10px">He calls them his early lessons, "that later helped me face both heat and hardship".</p>
+    </div>
+    <p class="src">Book page 66.</p>
+  </div>
+  <svg class="viz" viewBox="0 0 640 260" role="img" aria-label="A boy carries ice from the shop to home">
+    <rect x="0" y="0" width="640" height="260" rx="14" fill="#F6ECDA"/>
+    <rect x="0" y="206" width="640" height="54" fill="#E2CFAE"/>
+    <rect x="24" y="110" width="110" height="96" fill="#FFFDF7" stroke="#6B1D1D" stroke-width="3"/>
+    <rect x="18" y="96" width="122" height="18" fill="#6B1D1D"/>
+    <text x="79" y="168" font-size="30" text-anchor="middle" fill="#1F1A14" class="gu">બરફ</text>
+    <rect x="506" y="120" width="110" height="86" fill="#FFFDF7" stroke="#6B1D1D" stroke-width="3"/>
+    <path d="M494 124 L561 70 L628 124 Z" fill="#6B1D1D"/>
+    <rect x="548" y="160" width="26" height="46" fill="#B7791F"/>
+    <text x="561" y="60" font-size="24" text-anchor="middle" fill="#1F1A14" class="gu">ઘર</text>
+    <g id="boy" transform="translate(160 0)">
+      <circle cx="0" cy="128" r="14" fill="#6B1D1D"/>
+      <line x1="0" y1="142" x2="0" y2="180" stroke="#6B1D1D" stroke-width="6" stroke-linecap="round"/>
+      <line x1="0" y1="180" x2="-10" y2="204" stroke="#6B1D1D" stroke-width="6" stroke-linecap="round"/>
+      <line x1="0" y1="180" x2="10" y2="204" stroke="#6B1D1D" stroke-width="6" stroke-linecap="round"/>
+      <line x1="0" y1="152" x2="22" y2="158" stroke="#6B1D1D" stroke-width="5" stroke-linecap="round"/>
+      <rect id="iceBlock" x="14" y="128" width="34" height="26" rx="4" fill="#CFE8F3" stroke="#3E7590" stroke-width="2"/>
+      <circle id="drop" cx="30" cy="172" r="3.5" fill="#3E7590" opacity="0"/>
+    </g>
+  </svg>
+  <nav class="roomnav" aria-label="Room links"><a href="#r3">Next room: Sell or share →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 3 -->
+<section class="room" id="r3">
+  <div>
+    <p class="kicker">Room 3 of 12 · about 35 seconds</p>
+    <h2><span class="gu">છાશ: વેચવી કે વહેંચવી?</span>Sell it, or share it?</h2>
+    <p>Bapa started a tradition at the Kutch home: the spare milk was churned into buttermilk and given away, free. Around 100 people came every day. Six bowls are ready. Decide, bowl by bowl.</p>
+    <div class="btns">
+      <button class="ghost" id="sell" type="button">Sell a bowl</button>
+      <button class="act" id="share" type="button">Share a bowl</button>
+      <button class="ghost" id="milkReset" type="button">Start again</button>
+    </div>
+    <div class="panel" id="milkPanel" aria-live="polite"></div>
+    <div class="hidden" id="milkQuote">
+      <p class="quote"><q>Bapuji always believed that 'milk should never be sold' within the family.</q><span class="by">Lax Kenia, on his father</span></p>
+      <p class="quote"><q lang="gu" class="gu">ઘરનું દૂધ વેચવાથી સંપત્તિ વધે; પરંતુ ઘરનું દૂધ વહેંચવાથી સંબંધો વધે.</q><span class="by">Selling the milk of the house grows wealth; sharing it grows relationships. Dr. Keshubhai Morsaniya, in his review of this chapter.</span></p>
+    </div>
+    <p class="src">Book page 67.</p>
+  </div>
+  <svg class="viz" viewBox="0 0 640 280" role="img" aria-label="Coins grow on one side, lit homes on the other">
+    <rect x="0" y="0" width="640" height="280" rx="14" fill="#F6ECDA"/>
+    <text x="110" y="40" font-size="26" text-anchor="middle" fill="#1F1A14" class="gu">વેચો</text>
+    <text x="520" y="40" font-size="26" text-anchor="middle" fill="#1F1A14" class="gu">વહેંચો</text>
+    <g id="coins"></g>
+    <g id="links"></g>
+    <path d="M285 150 Q320 120 355 150 L345 222 Q320 236 295 222 Z" fill="#FFFDF7" stroke="#6B1D1D" stroke-width="3"/>
+    <ellipse cx="320" cy="150" rx="35" ry="9" fill="#FFFDF7" stroke="#6B1D1D" stroke-width="3"/>
+    <text x="320" y="196" font-size="22" text-anchor="middle" fill="#1F1A14" class="gu">છાશ</text>
+    <g id="houses"></g>
+  </svg>
+  <nav class="roomnav" aria-label="Room links"><a href="#r4">Next room: The tree that bowed →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 4 -->
+<section class="room" id="r4">
+  <div>
+    <p class="kicker">Room 4 of 12 · about 45 seconds</p>
+    <h2><span class="gu">કુંવરજી બાપા</span>The tree that bowed</h2>
+    <p>Tap each part of Kunverji Bapa's life. Each one hangs a fruit on the tree. Watch what the tree does as it fills.</p>
+    <div class="btns" id="treeChips"></div>
+    <div class="panel" id="treePanel" aria-live="polite"></div>
+    <div class="hidden" id="treeQuote">
+      <p class="quote"><q>his actions spoke louder than words</q><span class="by">Lax Kenia, on his father: "he was not the loudest in the room"</span></p>
+      <p class="quote"><q lang="gu" class="gu">ફળથી લદાયેલું વૃક્ષ જેમ નમી જાય તેમ કુંવરજી બાપાનું વ્યક્તિત્વ સફળતા સાથે વધુ વિનમ્ર બનતું ગયું.</q><span class="by">Like a tree heavy with fruit bows down, he grew humbler with every success. Dr. Keshubhai Morsaniya, in his review of this chapter.</span></p>
+    </div>
+    <p class="src">Book pages 65 to 69, and 2, and the Prologue.</p>
+  </div>
+  <div>
+    <img class="still" src="assets/s04.jpg" alt="An old mango tree in a village courtyard, its branches bowed low with ripe fruit" width="1400" height="933" loading="lazy">
+    <svg class="viz" viewBox="0 0 600 380" role="img" aria-label="A tree whose branches bow as fruit is added" style="margin-top:12px">
+      <rect x="0" y="0" width="600" height="380" rx="14" fill="#F6ECDA"/>
+      <rect x="0" y="320" width="600" height="60" fill="#E2CFAE"/>
+      <g id="roots" stroke="#7A4B23" stroke-width="5" stroke-linecap="round" opacity=".55">
+        <line x1="300" y1="322" x2="250" y2="360"/><line x1="300" y1="322" x2="300" y2="368"/><line x1="300" y1="322" x2="350" y2="360"/>
+      </g>
+      <path id="trunk" d="M285 322 L292 170 L308 170 L315 322 Z" fill="#7A4B23" opacity=".55"/>
+      <g id="branches"></g>
+    </svg>
+  </div>
+  <nav class="roomnav" aria-label="Room links"><a href="#r5">Next room: What would you do? →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 5 -->
+<section class="room" id="r5">
+  <div>
+    <p class="kicker">Room 5 of 12 · about 60 seconds</p>
+    <h2>What would you do?</h2>
+    <p>He was the first in his joint family to go to college and among the first to go abroad. Three moments from those years. Choose first. Then see what he did.</p>
+    <div id="scene"></div>
+    <p class="src" id="sceneSrc">Book pages 12, 26, 45 and 46.</p>
+  </div>
+  <div>
+    <img class="still" src="assets/s07.jpg" alt="A student's drafting desk at night: T-square, slide rule, a blueprint of a machine part" width="1400" height="933" loading="lazy">
+    <div class="panel" id="littlePanel" aria-live="polite" style="margin-top:12px"><h3>Little moments</h3><p>Tap one.</p></div>
+    <div class="btns" id="littleChips"></div>
+  </div>
+  <nav class="roomnav" aria-label="Room links"><a href="#r6">Next room: Stick to it →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 6 -->
+<section class="room" id="r6">
+  <div>
+    <p class="kicker">Room 6 of 12 · about 60 seconds</p>
+    <h2>Stick to it</h2>
+    <p>Summer 1964, Devlali: he and Premila barely spoke. Four years of inland letters from the Sangli hostel followed. In October 1971 he is back in Bombay, set on marrying her. Tap each voice and watch what it does to him.</p>
+    <div class="btns" id="voiceChips"></div>
+    <div class="panel" id="voicePanel" aria-live="polite"></div>
+    <div class="hidden" id="afterVoice">
+      <div class="panel"><h3>The wedding</h3>
+        <p><q>This clarity softened their stance.</q> After the 12 days of mourning for Devka Ma, the family reluctantly agreed. They were married on 27 January 1972 at Vallabh Vidyalaya School, Sion, Mumbai. <q>Still, a sense of bitterness lingered.</q></p>
+      </div>
+      <div class="btns"><button class="act" id="toErie" type="button">Follow Premila to Erie</button></div>
+    </div>
+    <div class="hidden" id="erie">
+      <div class="panel"><h3>A snowstorm, and a sari</h3>
+        <p><q>She landed in New York in the middle of a harsh winter, dressed in a jariwala saree</q>, the only attire she knew. The airports at Pittsburgh, Erie and Buffalo shut one after another. He drove through dangerous snowy roads in a second-hand car with a friend to meet her. At 1 am they finally met at Buffalo Airport.</p>
+      </div>
+    </div>
+    <p class="src">Book pages 33 to 37.</p>
+  </div>
+  <div>
+    <svg class="viz" viewBox="0 0 600 260" role="img" aria-label="A dot is pushed by several voices, then held by a rope">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6B1D1D"/></marker>
+        <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2F6B3B"/></marker>
+      </defs>
+      <rect x="0" y="0" width="600" height="260" rx="14" fill="#F6ECDA"/>
+      <rect x="0" y="222" width="600" height="38" fill="#E2CFAE"/>
+      <g id="pushers"></g>
+      <line id="rope" x1="320" y1="130" x2="320" y2="222" stroke="#B7791F" stroke-width="7" stroke-linecap="round" opacity="0"/>
+      <circle id="mind" cx="320" cy="130" r="30" fill="#6B1D1D" style="transition:transform .6s ease"/>
+    </svg>
+    <img class="still hidden" id="erieImg" src="assets/s22.jpg" alt="A woman in a red sari and shawl, seen from behind, in a snowstorm outside an airport" width="1400" height="933" loading="lazy" style="margin-top:12px">
+  </div>
+  <nav class="roomnav" aria-label="Room links"><a href="#r7">Next room: Two places at once →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 7 -->
+<section class="room" id="r7">
+  <div class="full">
+    <p class="kicker">Room 7 of 12 · about 60 seconds</p>
+    <h2>Two places at once</h2>
+    <p>Early 1984. A family shipment of dal is stuck in Cyprus, and his wife is about to give birth in Bombay. Step through five moments. At each one, tap to see what was happening at home.</p>
+    <div class="stepbar" id="cyBar" role="group" aria-label="Moments"></div>
+    <div class="twin">
+      <div class="card" id="cyA"></div>
+      <div class="card empty" id="cyB"></div>
+    </div>
+    <div class="btns">
+      <button class="act" id="cyHome" type="button">Meanwhile, at home</button>
+      <button class="ghost" id="cyNext" type="button">Next moment</button>
+    </div>
+    <p class="src">Book pages 54 to 58.</p>
+  </div>
+  <nav class="roomnav" aria-label="Room links"><a href="#r8">Next room: Ten days of silence →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 8 -->
+<section class="room" id="r8">
+  <div>
+    <p class="kicker">Room 8 of 12 · about 50 seconds</p>
+    <h2><span class="gu">વિપશ્યના</span>Ten days of silence</h2>
+    <p>The steam iron is losing money. <q>I, on the other hand was at crossroads, uncertain and directionless.</q> He tells Premila they should consider going back to the USA at the end of July. Before leaving, he wants to learn meditation. A cousin, a doctor, finds a ten-day Vipassana course at Igatpuri. Eight pieces are scattered. Tap each one.</p>
+    <div class="btns">
+      <button class="act" id="pieceNext" type="button">Settle the next piece</button>
+      <button class="ghost" id="pieceReset" type="button">Start again</button>
+    </div>
+    <div class="panel" id="piecePanel" aria-live="polite"><h3>Pieces in place: 0 of 8</h3><p>Tap a piece, or the button.</p></div>
+    <div class="hidden" id="silenceAfter">
+      <p class="quote"><q>If Dhamma is so simple, why were we struggling so much in confusion and misgivings?</q><span class="by">The first words, when the silence ended</span></p>
+      <p>He describes it as <q>as if all the scattered pieces of our minds were suddenly falling into place</q>. He tested it for six months before recommending it to anyone, and wrote an article, "The Ten Best Days of My Life". Then he told his cousin: <q>I can stay back in India if we find something meaningful to do here.</q> His parents were overjoyed. Premila said: <q>I will support you in whatever you decide.</q></p>
+    </div>
+    <p class="src">Book pages 57 and 58, and the Prologue.</p>
+  </div>
+  <svg class="viz" viewBox="0 0 600 380" role="img" aria-label="Eight scattered pieces of a ring settle into one whole circle">
+    <rect x="0" y="0" width="600" height="380" rx="14" fill="#F6ECDA"/>
+    <circle cx="300" cy="190" r="132" fill="none" stroke="#D9C9AE" stroke-width="3" stroke-dasharray="4 10"/>
+    <g id="pieces" transform="translate(300 190)"></g>
+  </svg>
+  <nav class="roomnav" aria-label="Room links"><a href="#r9">Next room: Bets he made →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 9 -->
+<section class="room" id="r9">
+  <div>
+    <p class="kicker">Room 9 of 12 · about 60 seconds</p>
+    <h2><span class="gu">ઘર વાપસી</span>Bets he made</h2>
+    <p>He came home in 1981 with no firm income plan. His father told him: <q>All I know is trading, you must find your own path.</q> Here are three bets from the years that followed. Place your bet first. Then read what happened.</p>
+    <img class="still" src="assets/s06.jpg" alt="An old Bombay provision shop: sacks of grain, a brass weighing scale, a ledger and an oil lamp" width="1400" height="933" loading="lazy">
+    <p class="src">Book pages 52, 56 to 60, and 1.</p>
+  </div>
+  <div id="bets"></div>
+  <nav class="roomnav" aria-label="Room links"><a href="#r10">Next room: Giving back →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 10 -->
+<section class="room" id="r10">
+  <div>
+    <p class="kicker">Room 10 of 12 · about 50 seconds</p>
+    <h2><span class="gu">સેવા</span>Giving back</h2>
+    <p>May 2007, Matunga. The Seva Samaj team planned a computer fair for the community. They expected about 2,500 people. How many do you think came?</p>
+    <div class="btns" id="guess">
+      <button class="ghost" type="button" data-g="2500">About 2,500</button>
+      <button class="ghost" type="button" data-g="5000">About 5,000</button>
+      <button class="ghost" type="button" data-g="10000">Nearly 10,000</button>
+    </div>
+    <div class="panel" id="fairPanel" aria-live="polite"><h3>Place your guess</h3><p>Each dot below is about 100 people.</p></div>
+    <img class="still" src="assets/s18.jpg" alt="A rolled degree scroll with a red ribbon beside marigolds and sweets" width="1400" height="933" loading="lazy" style="margin-top:12px">
+  </div>
+  <div>
+    <svg class="viz" viewBox="0 0 420 130" role="img" aria-label="One hundred dots. The first twenty-five are the crowd the team expected.">
+      <rect x="0" y="0" width="420" height="130" rx="12" fill="#F6ECDA"/>
+      <g id="dots"></g>
+    </svg>
+    <div class="tabs" id="giveTabs" role="tablist" aria-label="More ways he gave"></div>
+    <div id="givePanels"></div>
+    <p class="src">Book pages 104, 115, 181, 182 to 184, and 196.</p>
+  </div>
+  <nav class="roomnav" aria-label="Room links"><a href="#r11">Next room: After December 2017 →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 11 -->
+<section class="room" id="r11">
+  <div>
+    <p class="kicker">Room 11 of 12 · about 50 seconds</p>
+    <h2><span class="gu">શાંતિ</span>After December 2017</h2>
+    <p>The hardest chapter, told briefly. Choose a tab. Go at your own pace.</p>
+    <div class="tabs" id="lossTabs" role="tablist" aria-label="Three parts of the year after"></div>
+    <div id="lossPanels"></div>
+    <p class="src">Book pages 14 and 15 (Prologue), 69, 136 to 142, and 152 to 156.</p>
+  </div>
+  <img class="still" src="assets/s12.jpg" alt="A long road across flat Kutch at sunset, a lone traveller far away" width="1400" height="933" loading="lazy">
+  <nav class="roomnav" aria-label="Room links"><a href="#r12">Next room: Kutch, and the ones who follow →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Room 12 -->
+<section class="room" id="r12">
+  <div>
+    <p class="kicker">Room 12 of 12 · about 60 seconds</p>
+    <h2><span class="gu">કચ્છ</span>Kutch, and the ones who follow</h2>
+    <p>He visits Kutch three to four times a year. Four things he built or kept there, for the people who come after him. Choose a tab.</p>
+    <div class="tabs" id="kutchTabs" role="tablist" aria-label="Four things in Kutch"></div>
+    <div id="kutchPanels"></div>
+    <p class="src">Book pages 77 and 78, 115, 86 to 88, and 232 and 233.</p>
+  </div>
+  <img class="still" src="assets/s10.jpg" alt="A bird-feeding tower in a Kutch village square with pigeons, sparrows and a resting cow" width="1400" height="933" loading="lazy">
+  <nav class="roomnav" aria-label="Room links"><a href="#end">Last word →</a><a href="#top">↑ All rooms</a></nav>
+</section>
+
+<!-- Close -->
+<section class="room close" id="end">
+  <div>
+    <p class="kicker">The last word</p>
+    <p class="big"><q>I realised that I am already complete.</q></p>
+    <p class="src" style="margin-top:0">Lax Kenia, on his first Vipassana course in 1984. Book page 124.</p>
+    <p>His opening letter ends with one wish: <q>to live the remainder of my days free of attachment and aversion with increasing mastery over the mind and in service of peace within and around me.</q></p>
+    <p>And a rule for the days in between: <q>Time isn't meant to be passed, it's meant to be utilised with intention.</q></p>
+    <p class="gu" style="font-size:24px;color:var(--maroon)">જય જિનેન્દ્ર</p>
+    <p class="src">Book pages 2 and 111.</p>
+  </div>
+  <img class="still" src="assets/s14.jpg" alt="The white salt desert of the Rann of Kutch at blue hour, a calm vast sky" width="1400" height="933" loading="lazy">
+</section>
+
+<footer>
+  <p>From the book Ever Evolving by Lax Kenia (2025). Made with gratitude by Shlok.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const NS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+  const clear = n => { while (n.firstChild) n.removeChild(n.firstChild); };
+  const put = (node, parts) => {
+    parts.forEach(p => {
+      if (p == null) return;
+      if (Array.isArray(p)) return put(node, p);
+      if (typeof p === "string") node.appendChild(document.createTextNode(p));
+      else if (p.q !== undefined) { const q = document.createElement("q"); q.textContent = p.q; node.appendChild(q); }
+      else node.appendChild(p);
+    });
+    return node;
+  };
+  const E = (tag, attrs, ...parts) => {
+    const e = document.createElement(tag);
+    for (const k in (attrs || {})) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    return put(e, parts);
+  };
+  const setText = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+  const showPanel = (node, title, gu, ...paras) => {
+    clear(node);
+    node.appendChild(E("h3", null, title));
+    if (gu) node.appendChild(E("p", { class: "gu" }, gu));
+    paras.forEach(p => node.appendChild(Array.isArray(p) ? E("p", null, ...p) : E("p", null, p)));
+  };
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobileTap = () => window.matchMedia && matchMedia("(pointer: coarse)").matches;
+
+  /* ---------- tabs helper ---------- */
+  function makeTabs(tabBox, panelBox, defs, label){
+    const buttons = [], panels = [];
+    defs.forEach((d, i) => {
+      const b = E("button", { type: "button", role: "tab", "aria-selected": i === 0 ? "true" : "false", id: label + "T" + i, "aria-controls": label + "P" + i }, d.label);
+      const p = E("div", { class: "panel" + (i === 0 ? "" : " hidden"), role: "tabpanel", id: label + "P" + i, "aria-labelledby": label + "T" + i });
+      d.build(p);
+      b.addEventListener("click", () => {
+        buttons.forEach((x, j) => { x.setAttribute("aria-selected", j === i ? "true" : "false"); panels[j].classList.toggle("hidden", j !== i); });
+      });
+      tabBox.appendChild(b); panelBox.appendChild(p); buttons.push(b); panels.push(p);
+    });
+  }
+
+  /* ---------- Room 1: map ---------- */
+  const route = $("#route"), trav = $("#traveller"), map = $("#map"), stopImg = $("#stopImg");
+  const OUT_D = "M60 70 C110 200 300 310 565 345", BACK_D = "C575 250 500 130 330 75";
+  route.setAttribute("d", OUT_D + " " + BACK_D);
+  const L = route.getTotalLength();
+  const tmpP = svgEl("path", {d: OUT_D}); map.appendChild(tmpP); const fB = tmpP.getTotalLength() / L; map.removeChild(tmpP);
+  const stops = [
+    {f:0,    h:"Sadau, Kutch · September 1947", img:["assets/s01.jpg","A Kutch village at dawn: whitewashed houses, a dusty lane, a babul tree"],
+      t:["Born in his maternal grandfather's home, while processions outside celebrated India's independence. The eldest of four. On paper he has two birthdays, 21 April and 5 September: ",{q:"my family quietly added a year to my age"}," so he could start school with his cousin Ramji."]},
+    {f:fB,   h:"Bhat Bazar, Bombay · 1956", img:["assets/s19.jpg","An old Bombay street in the monsoon: a red double-decker bus on a wet road"],
+      t:["The riots turn his school into a refuge for thousands. ",{q:"We kept boiling water and lal mirchi (red chili powder) ready to defend ourselves."}," A cotton bale falls on his left foot while he plays. The scar is still there. After a month, the women and children are sent to Kutch."]},
+    {f:fB + (1 - fB) * 0.5, h:"The steamer Sabarmati", img:["assets/s05.jpg","A 1960s steamship approaching Bombay harbour at dawn, a tin trunk and a cloth bundle by the railing"],
+      t:["An overnight sail from Mumbai to Mandvi, sleeping on the floor of the underground deck. ",{q:"The porter would toss the children from the steamer and someone waiting below in a small boat would catch them safely."}," Then fifty kilometres by bullock cart to Baroi, nearly five hours."]},
+    {f:1,    h:"Baroi, Kutch", gu:"બારોઈ", img:["assets/s10.jpg","A bird-feeding tower in a Kutch village square with pigeons and a resting cow"],
+      t:["Three years at Baroi School. He comes first in Standard 7 with a perfect 100 in mathematics, ",{q:"sparking a lifelong love of numbers"},". Then back to Bombay for high school: SSC in 1963, 69%, a distinction."]}
+  ];
+  let cur = 0, pos = 0, anim = null;
+  const place = f => { const p = route.getPointAtLength(f * L); trav.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ")"); pos = f; };
+  const dotsG = $("#stopDots"), dotEls = [];
+  stops.forEach((s, i) => {
+    const p = route.getPointAtLength(s.f * L);
+    const c = svgEl("circle", {cx:p.x, cy:p.y, r:15, fill:"#FFFDF7", stroke:"#6B1D1D", "stroke-width":3, style:"cursor:pointer"});
+    c.addEventListener("click", () => go(i));
+    dotsG.appendChild(c); dotEls.push(c);
+  });
+  const showStop = i => {
+    const s = stops[i];
+    showPanel($("#mapPanel"), "Stop " + (i + 1) + " of 4 · " + s.h, s.gu, s.t);
+    stopImg.src = s.img[0]; stopImg.alt = s.img[1];
+    dotEls.forEach((d, j) => d.setAttribute("fill", j === i ? "#B7791F" : "#FFFDF7"));
+  };
+  function go(i){
+    cur = Math.max(0, Math.min(stops.length - 1, i));
+    const from = pos, to = stops[cur].f, t0 = performance.now();
+    if (anim) cancelAnimationFrame(anim);
+    if (reduce) place(to);
+    else { const step = now => { const k = Math.min(1, (now - t0) / 700); place(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) anim = requestAnimationFrame(step); }; anim = requestAnimationFrame(step); }
+    showStop(cur);
+  }
+  $("#mapNext").addEventListener("click", () => go(cur + 1));
+  $("#mapPrev").addEventListener("click", () => go(cur - 1));
+  const samples = []; for (let i = 0; i <= 300; i++) { const p = route.getPointAtLength(i / 300 * L); samples.push({f:i / 300, x:p.x, y:p.y}); }
+  let dragging = false;
+  const toSvg = e => { const pt = map.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(map.getScreenCTM().inverse()); };
+  const nearest = e => { const q = toSvg(e); let best = samples[0], d = 1e9; samples.forEach(s => { const dd = (s.x - q.x) ** 2 + (s.y - q.y) ** 2; if (dd < d) { d = dd; best = s; } }); return best.f; };
+  trav.addEventListener("pointerdown", e => { dragging = true; trav.setPointerCapture(e.pointerId); if (anim) cancelAnimationFrame(anim); });
+  trav.addEventListener("pointermove", e => { if (!dragging) return; place(nearest(e)); let bi = 0, bd = 9; stops.forEach((s, i) => { const dd = Math.abs(s.f - pos); if (dd < bd) { bd = dd; bi = i; } }); if (bi !== cur) { cur = bi; showStop(cur); } });
+  const endDrag = () => { if (!dragging) return; dragging = false; go(cur); };
+  trav.addEventListener("pointerup", endDrag); trav.addEventListener("pointercancel", endDrag);
+  place(0); showStop(0);
+
+  /* ---------- Room 2: ice ---------- */
+  const boy = $("#boy"), block = $("#iceBlock"), drop = $("#drop"), iceH = $("#iceH"), iceMsg = $("#iceMsg"), iceWalk = $("#iceWalk");
+  const X0 = 160, X1 = 470;
+  let x = X0, ice = 100, holding = false, started = false, done = false, last = 0, raf = null, pressAt = 0;
+  function drawIce(){
+    const k = Math.max(ice, 0) / 100, w = 34 * k, hh = 26 * k;
+    block.setAttribute("width", w.toFixed(1)); block.setAttribute("height", hh.toFixed(1));
+    block.setAttribute("x", (31 - w / 2).toFixed(1)); block.setAttribute("y", (154 - hh).toFixed(1));
+    boy.setAttribute("transform", "translate(" + x.toFixed(1) + " 0)");
+    drop.setAttribute("opacity", started && !done && ice > 0 ? (Math.floor(performance.now() / 300) % 2 ? 0.9 : 0.2) : 0);
+  }
+  function finishIce(won){
+    done = true; holding = false;
+    setText(iceH, won ? "Home, with " + Math.round(ice) + "% of the ice" : "Only water in your hands");
+    setText(iceMsg, won ? "The chaas gets cold. The ice did not wait, and neither did he." : "Time did not wait. Try again, and keep walking.");
+    $("#iceLessons").classList.remove("hidden");
+    drawIce();
+  }
+  function tick(now){
+    raf = null;
+    const dt = last ? Math.min(64, now - last) : 16; last = now;
+    if (started && !done) {
+      ice -= dt * 0.0125;
+      if (holding) x += dt * 0.085;
+      if (x >= X1) { x = X1; finishIce(ice > 0); return; }
+      if (ice <= 0) { ice = 0; finishIce(false); return; }
+      setText(iceH, "Ice left: " + Math.round(ice) + "%");
+      setText(iceMsg, holding ? "Walking. Keep going." : "Standing still. The ice is still melting.");
+      drawIce();
+      raf = requestAnimationFrame(tick);
+    }
+  }
+  const startIce = () => { if (done) return; if (!started) { started = true; last = 0; } if (!raf) raf = requestAnimationFrame(tick); };
+  const press = () => { if (done) return; startIce(); holding = true; pressAt = performance.now(); };
+  const release = () => { if (!holding) return; holding = false; if (!done && performance.now() - pressAt < 250) { x = Math.min(X1 - 1, x + 28); drawIce(); } };
+  iceWalk.addEventListener("pointerdown", e => { e.preventDefault(); press(); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => iceWalk.addEventListener(ev, release));
+  iceWalk.addEventListener("contextmenu", e => e.preventDefault());
+  iceWalk.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) press(); } });
+  iceWalk.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); release(); } });
+  $("#iceSwitch").addEventListener("click", () => { setText(iceH, "Not allowed"); setText(iceMsg, "He carried it ten minutes home without changing hands. Not once."); });
+  $("#iceReset").addEventListener("click", () => {
+    x = X0; ice = 100; started = false; done = false; holding = false; if (raf) { cancelAnimationFrame(raf); raf = null; }
+    $("#iceLessons").classList.add("hidden");
+    setText(iceH, "Ice left: 100%"); setText(iceMsg, "The ice shop is behind you. Home is ahead."); drawIce();
+  });
+  drawIce();
+
+  /* ---------- Room 3: sell or share ---------- */
+  const coinsG = $("#coins"), housesG = $("#houses"), linksG = $("#links");
+  const housePos = [[450,95],[540,95],[600,140],[450,190],[540,190],[600,236]];
+  const houses = housePos.map(([hx, hy]) => {
+    const g = svgEl("g", {});
+    const body = svgEl("rect", {x:hx - 22, y:hy - 10, width:44, height:32, fill:"#FFFDF7", stroke:"#6B1D1D", "stroke-width":2.5});
+    const roof = svgEl("path", {d:"M" + (hx - 28) + " " + (hy - 8) + " L" + hx + " " + (hy - 30) + " L" + (hx + 28) + " " + (hy - 8) + " Z", fill:"#6B1D1D"});
+    g.appendChild(body); g.appendChild(roof); housesG.appendChild(g);
+    return {hx, hy, body};
+  });
+  let sold = 0, shared = 0;
+  function milkUpdate(){
+    const left = 6 - sold - shared, panel = $("#milkPanel");
+    if (left > 0) showPanel(panel, "Bowls left: " + left, null, "Sold " + sold + ", shared " + shared + ". Coins on the left. Neighbours on the right.");
+    else {
+      showPanel(panel, "Coins: " + sold + ". Homes that now welcome you: " + shared + ".", null, sold === 0 ? "You chose as Bapa did." : "Bapa shared every bowl. Coins are spent once. A neighbour stays.");
+      $("#milkQuote").classList.remove("hidden");
+    }
+  }
+  $("#sell").addEventListener("click", () => {
+    if (sold + shared >= 6) return;
+    coinsG.appendChild(svgEl("ellipse", {cx:110, cy:236 - sold * 16, rx:34, ry:9, fill:"#B7791F", stroke:"#6B1D1D", "stroke-width":2}));
+    sold++; milkUpdate();
+  });
+  $("#share").addEventListener("click", () => {
+    if (sold + shared >= 6) return;
+    const h = houses[shared];
+    h.body.setAttribute("fill", "#F3C77B");
+    linksG.appendChild(svgEl("path", {d:"M355 175 Q400 " + (h.hy - 10) + " " + (h.hx - 22) + " " + (h.hy + 6), fill:"none", stroke:"#C2410C", "stroke-width":3, "stroke-dasharray":"6 6"}));
+    shared++; milkUpdate();
+  });
+  $("#milkReset").addEventListener("click", () => {
+    sold = 0; shared = 0; clear(coinsG); clear(linksG);
+    houses.forEach(h => h.body.setAttribute("fill", "#FFFDF7"));
+    $("#milkQuote").classList.add("hidden"); milkUpdate();
+  });
+  milkUpdate();
+
+  /* ---------- Room 4: tree ---------- */
+  const branchesG = $("#branches");
+  const parts = [
+    {k:"roots", label:"Std 5", h:"Studied up to Std 5", t:["He studied up to the 3rd standard in Baroi and then up to the 5th in Mumbai. ",{q:"Though he couldn't pursue higher formal education, he always understood the transformative power of learning."}," He pushed children and family members to go as far as they could."]},
+    {k:"trunk", label:"A firm at 17", h:"His own firm at 17", t:["He started in edible oil trading with his elder brother. Within two years, at 17, he founded his own firm, Shantilal Kunverji & Company, ",{q:"a name still held in high esteem within the trading community"},"."]},
+    {k:"b", side:-1, base:[300,235], tip:[175,160], label:"Shared the wealth", h:"Wealth belongs to the whole family", t:["He said the wealth from the different businesses belonged to the entire family, whichever business earned more. He divided his major wealth, including shares held in his name, equally among his five brothers."]},
+    {k:"b", side:1,  base:[300,220], tip:[430,150], label:"Honoured everyday work", h:"Honouring honest work", t:["At his 90th birthday in Mumbai and his 92nd in Baroi, with over 200 people, the family honoured teachers, cobblers, newspaper vendors and washermen: ",{q:"the dignity in every honest livelihood"},"."]},
+    {k:"b", side:-1, base:[300,195], tip:[200,100], label:"Jivdaya award", h:"The Jivdaya Award", t:["The Government of Gujarat gave him the Jivdaya Award for his work for animal welfare. Every morning he visited the Mundra Panjrapol for animals, a school for education and the Nature Cure Centre for health. Every evening he was at the Wadi."]},
+    {k:"b", side:1,  base:[300,185], tip:[400,90],  label:"After the earthquake", h:"Care after the earthquake", t:["After the massive earthquake in Kutch he visited the places where sadhus and sadhvijis stayed, asked after their well-being, and saw that the sadhvijis were safely moved from Anjar to Baroi."]}
+  ];
+  const chipsBox = $("#treeChips");
+  let fruits = 0;
+  parts.forEach(p => {
+    if (p.k === "b") {
+      const g = svgEl("g", {});
+      const line = svgEl("line", {x1:p.base[0], y1:p.base[1], x2:p.tip[0], y2:p.tip[1], stroke:"#7A4B23", "stroke-width":9, "stroke-linecap":"round", opacity:.5});
+      const leaf = svgEl("ellipse", {cx:p.tip[0], cy:p.tip[1], rx:44, ry:26, fill:"#6E8B3D", opacity:.35});
+      const fruit = svgEl("circle", {cx:p.tip[0], cy:p.tip[1] + 22, r:13, fill:"#C2410C", opacity:0});
+      g.appendChild(line); g.appendChild(leaf); g.appendChild(fruit);
+      g.style.transition = reduce ? "none" : "transform .7s ease";
+      g.style.transformBox = "view-box";
+      g.style.transformOrigin = p.base[0] + "px " + p.base[1] + "px";
+      branchesG.appendChild(g);
+      p.g = g; p.line = line; p.fruit = fruit;
+    }
+    const b = E("button", { class: "chip", type: "button", "aria-pressed": "false" }, p.label);
+    b.addEventListener("click", () => {
+      if (b.getAttribute("aria-pressed") !== "true") {
+        b.setAttribute("aria-pressed", "true"); fruits++;
+        if (p.k === "roots") $("#roots").setAttribute("opacity", "1");
+        if (p.k === "trunk") $("#trunk").setAttribute("opacity", "1");
+        if (p.g) { p.fruit.setAttribute("opacity", "1"); p.line.setAttribute("opacity", "1"); }
+        parts.filter(q => q.g).forEach(q => { q.g.style.transform = "rotate(" + (q.side * fruits * 3.5) + "deg)"; });
+      }
+      showPanel($("#treePanel"), p.h, null, p.t);
+      if (chipsBox.querySelectorAll('[aria-pressed="true"]').length === parts.length) $("#treeQuote").classList.remove("hidden");
+    });
+    chipsBox.appendChild(b);
+  });
+  showPanel($("#treePanel"), "The tree is bare", null, "Start with the roots. Tap a chip.");
+
+  /* ---------- Room 5: what would you do ---------- */
+  const SC = [
+    {t:"The certificate", when:"At college",
+     setup:["The war with Pakistan has made NCC, the National Cadet Corps, compulsory in colleges. Some students dodge it with false medical certificates, or by citing religious grounds. You can get one too."],
+     opts:["Get the medical certificate, like the others.", "Cite religious grounds.", "Join the NCC, drills and all."], did:2,
+     reveal:[["He joined. ",{q:"Some students evaded it by producing false medical certificates or citing religious grounds but I wasn't comfortable with lying. I joined with full sincerity."}],
+             "A week-long camp at Satara, drill once a week, sleeping on the floor. The first time he fired a rifle, the recoil jolted his shoulder and left it sore."], page:"Book page 12."},
+    {t:"The laryngoscope", when:"Villanova, 1971",
+     setup:["A few days before you fly home, a letter comes from your father. He asks you to bring back some laryngoscopes, the instrument that lets a doctor look down the throat. You cannot even spell it. The shops have none."],
+     opts:["Write back that you could not find any.", "Call him, find out why, and widen the search.", "Bring something similar from a medical shop."], did:1,
+     reveal:[["He kept looking. When he called home, his father explained they were for Chandrakant's mother, who had suffered from throat cancer for a long time. ",{q:"I intensified my search, including reaching out to cancer institutes."}],
+             "Someone finally suggested the Bell Telephone Company, which did sound research. He got the laryngoscope there, and they billed him through his telephone bill. It worked for her until her passing, and was later donated to Tata Hospital."], page:"Book page 26."},
+    {t:"The house", when:"Erie, Pennsylvania, 1979",
+     setup:["You have lived in the USA for ten years. Premila would love a home of her own. You have told everyone back home you will return. A house is in reach."],
+     opts:["Buy the house. She deserves a home of her own.", "Do not buy. Stay ready to go home.", "Buy one now and sell it when you leave."], did:1,
+     reveal:[[{q:"From day one in the USA, I dreamed of returning to India so we never bought a house which was much to Premila's disappointment."}],
+             ["Still, he wanted her to enjoy a home of her own, so when they moved closer to a big city, they rented a spacious four-bedroom house in Congers, New York. ",{q:"Premila accepted the compromise gracefully."}]], page:"Book pages 45 and 46."}
+  ];
+  const scene = $("#scene"); let si = 0;
+  function renderScene(){
+    clear(scene);
+    const s = SC[si];
+    scene.appendChild(E("p", { class: "src", style: "margin:0 0 4px" }, "Choice " + (si + 1) + " of 3 · " + s.when));
+    scene.appendChild(E("h3", { style: "margin:0 0 6px;color:var(--maroon);font-size:22px" }, s.t));
+    scene.appendChild(E("p", null, ...s.setup));
+    const box = E("div", { class: "opts" });
+    const out = E("div", { class: "panel hidden", "aria-live": "polite" });
+    const nav = E("div", { class: "btns hidden" });
+    const btns = s.opts.map((o, i) => {
+      const b = E("button", { type: "button", class: "ghost" }, o);
+      b.addEventListener("click", () => {
+        btns.forEach((x, j) => {
+          x.disabled = true;
+          if (j === i) x.classList.add("picked");
+          const tag = [];
+          if (j === i) tag.push("You chose this"); if (j === s.did) tag.push("He chose this");
+          if (tag.length) x.appendChild(E("span", { class: "mark" }, tag.join(" · ")));
+        });
+        clear(out); out.appendChild(E("h3", null, "What he did"));
+        s.reveal.forEach(r => out.appendChild(E("p", null, ...(Array.isArray(r) ? r : [r]))));
+        out.classList.remove("hidden"); nav.classList.remove("hidden");
+        $("#sceneSrc").textContent = s.page;
+      });
+      box.appendChild(b); return b;
+    });
+    scene.appendChild(box); scene.appendChild(out); scene.appendChild(nav);
+    if (si < SC.length - 1) { const n = E("button", { type: "button", class: "act" }, "Next choice"); n.addEventListener("click", () => { si++; renderScene(); }); nav.appendChild(n); }
+    else { nav.appendChild(E("p", { style: "margin:0" }, "That is all three. Tap a little moment on the right, or move on.")); const r = E("button", { type: "button", class: "ghost" }, "Play again"); r.addEventListener("click", () => { si = 0; renderScene(); }); nav.appendChild(r); }
+  }
+  renderScene();
+  const little = [
+    {l:"Bournvita?", h:"Bournvita?", t:["On his first international flight, the air hostess asked what he would like to drink. ",{q:"Bournvita?"}," ",{q:"I was very innocent and knew very little about the different types of drinks, especially alcohol."}], p:"Book page 23."},
+    {l:"Tambu", h:"Tambu", t:["At his college interview he was asked what metals he had learned about in chemistry. ",{q:"I instinctively answered \"Tambu\" forgetting that the English word was copper."}," It cost him the seat."], p:"Book page 11."},
+    {l:"The cabbage letter", h:"The cabbage letter", t:["Cooking cabbage for the first time in the USA, he struggled for weeks. With no WhatsApp and phone calls too expensive, he wrote to Premila. She replied that he did not need to add water, ",{q:"as the leaves release their own moisture"},". ",{q:"I was truly amazed!"}], p:"Book page 24."},
+    {l:"The tube light", h:"The tube light", t:["At the Sangli hostel an observant relative had a fluorescent tube light fitted in his room, when most others used yellow bulbs. ",{q:"My room soon became popular due to its bright lighting, visible from afar."}], p:"Book page 21."},
+    {l:"Longer than you did", h:"Four years of roommates", t:["He and his friend Hiren were roommates at Walchand for four years. Once he joked to Hiren's wife: ",{q:"I slept with Hiren longer than you did!"}," ",{q:"We shared a good laugh."}], p:"Book page 104."}
+  ];
+  const lc = $("#littleChips");
+  little.forEach(m => {
+    const b = E("button", { class: "chip", type: "button", "aria-pressed": "false" }, m.l);
+    b.addEventListener("click", () => {
+      lc.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      showPanel($("#littlePanel"), m.h, null, m.t, E("span", { class: "src", style: "display:block;margin:0" }, m.p));
+    });
+    lc.appendChild(b);
+  });
+
+  /* ---------- Room 6: stick to it ---------- */
+  const voices = [
+    {l:"Some relatives", push:20, h:"Some relatives", t:[{q:"Some suggested I meet other girls, 'better prospects', they said but I declined."}], d:"M30 96 L238 116"},
+    {l:"Devji Bapa", push:20, h:"Devji Bapa", t:[{q:"Even Devji Bapa advised me to reconsider."}], d:"M30 134 L236 134"},
+    {l:"Hirji Kaka", push:34, h:"Hirji Kaka", t:["The dominant family figure ",{q:"wanted a more prestigious match"},"."], d:"M30 172 L240 150", w:9},
+    {l:"Bai, his mother", push:0, h:"Bai, his mother", t:["His mother ",{q:"remained neutral"},"."], d:null},
+    {l:"Ruxmani Kaki", push:-14, h:"Ruxmani Kaki", t:["His aunt was ",{q:"supportive"},"."], d:"M570 134 L378 134", green:true},
+    {l:"Nana Bapa", anchor:true, h:"Nana Bapa, his maternal grandfather", t:["He visited his maternal grandfather, Nana Bapa, in Sadau. He was firm: ",{q:"If your mind is made up, stick to it."}," Back in Baroi, Premila asked him one question, and the two of them spoke briefly. ",{q:"What now?"}," He replied: ",{q:"I won't go against my family, but I won't marry anyone else."}," He said the same to his father, and told him he would return to the USA."]}
+  ];
+  const pushers = $("#pushers"), mind = $("#mind"), rope = $("#rope");
+  let offset = 0, anchored = false;
+  const vc = $("#voiceChips");
+  voices.forEach(v => {
+    if (v.d) {
+      const ln = svgEl("path", {d:v.d, stroke:v.green ? "#2F6B3B" : "#6B1D1D", "stroke-width":v.w || 6, fill:"none", "stroke-linecap":"round", "marker-end":"url(#" + (v.green ? "ag" : "ah") + ")", opacity:.2});
+      ln.style.transition = reduce ? "none" : "opacity .5s ease";
+      pushers.appendChild(ln); v.ln = ln;
+    }
+    const b = E("button", { class: "chip", type: "button", "aria-pressed": "false" }, v.l);
+    b.addEventListener("click", () => {
+      if (b.getAttribute("aria-pressed") !== "true") {
+        b.setAttribute("aria-pressed", "true");
+        if (v.anchor) {
+          anchored = true; offset = 0; rope.setAttribute("opacity", "1");
+          voices.forEach(q => { if (q.ln) q.ln.setAttribute("opacity", ".35"); });
+          $("#afterVoice").classList.remove("hidden");
+        } else {
+          if (v.ln) v.ln.setAttribute("opacity", anchored ? ".35" : "1");
+          if (!anchored) offset += v.push;
+        }
+        mind.style.transform = "translateX(" + offset + "px)";
+      }
+      showPanel($("#voicePanel"), v.h, null, v.t);
+    });
+    vc.appendChild(b);
+  });
+  showPanel($("#voicePanel"), "One question, six voices", null, "Does he go ahead? Tap a voice.");
+  $("#toErie").addEventListener("click", () => { $("#erie").classList.remove("hidden"); $("#erieImg").classList.remove("hidden"); $("#toErie").disabled = true; });
+
+  /* ---------- Room 7: Cyprus ---------- */
+  const cy = [
+    {h:"1. The call", a:["At a family function he is told there is a problem with a shipment and he must go to Cyprus urgently. A consignment of masur dal and chickpeas from Turkey is stuck. ",{q:"The ship's crew had revolted over unpaid wages and docked the vessel at Limassol, Cyprus."}," All the cargo is impounded. The court allows recovery, but in person and at the family's cost. He agrees on one condition: ",{q:"I must return before Premila's delivery."}],
+     b:["Premila is expecting their second child, nine years after their son. She had refused, firmly, to stay on in the USA to deliver. She preferred to go home. Now she is under a doctor's care in Bandra, with the family around her."]},
+    {h:"2. Twenty levels down", a:["The cargo is buried deep in the ship's hold, ",{q:"20 levels down"},", and many sacks are damaged by moisture. Sorting is physically taxing. The local labour unions stall over payments and paperwork. A container shortage delays the re-shipment. ",{q:"I was juggling port visits, customs offices and legal meetings while anxiously checking in with home."}],
+     b:["Premila ",{q:"remained strong and composed, managing everything with little help from our family"},"."]},
+    {h:"3. The call he waited for", a:["A trip meant to take two weeks stretches into over a month. Just as the final shipment paperwork is done, the call comes: ",{q:"Premila had delivered a healthy baby girl."}," He wants nothing more than to rush home."],
+     b:["Amishi is born on 25 March 1984. Premila had long dreamed of a little girl she could dress in pink frocks."]},
+    {h:"4. What he did not know", a:[{q:"While I was still in Cyprus, a crisis unfolded back home. One I wasn't aware of until much later."}],
+     b:["Shortly after the birth, the head nurse and the doctor were concerned about the baby's condition. She was sent for an X-ray and an examination by a paediatrician, and moved to Nanavati Hospital, away from her mother. A senior doctor, reached through the family, confirmed it was a normal newborn condition. As a precaution she had been given antibiotics, so she stayed on. Friends and family stepped in."]},
+    {h:"5. Home, with the bill", a:["He returns with the on-site bill needed to clear the shipment. Despite the high expenses and pressure, ",{q:"the consignment made a profit for the business"},", and he was satisfied, ",{q:"even without any direct monetary reward for myself"},"."],
+     b:[{q:"I was shocked when I heard all this, but I had immense faith in our family's medical judgment and resourcefulness."}," In her early days the baby also had severe boils and constant itching. Premila gently tied her hands with cloth to stop the scratching, and mother and daughter had many sleepless nights, until a senior dermatologist recommended a traditional dose of penicillin and it worked."]}
+  ];
+  let cs = 0, cshown = false;
+  const cyA = $("#cyA"), cyB = $("#cyB"), cyBar = $("#cyBar"), cyBtns = [];
+  cy.forEach((c, i) => { const b = E("button", { class: "chip", type: "button", "aria-label": "Moment " + (i + 1) }, String(i + 1)); b.addEventListener("click", () => { cs = i; cshown = false; renderCy(); }); cyBar.appendChild(b); cyBtns.push(b); });
+  function renderCy(){
+    const c = cy[cs];
+    cyBtns.forEach((b, i) => b.setAttribute("aria-pressed", i === cs ? "true" : "false"));
+    clear(cyA); cyA.appendChild(E("h4", null, "Limassol, Cyprus · " + c.h)); cyA.appendChild(E("p", null, ...c.a));
+    clear(cyB);
+    if (cshown) { cyB.classList.remove("empty"); cyB.appendChild(E("h4", null, "Bombay, at home")); cyB.appendChild(E("p", null, ...c.b)); }
+    else { cyB.classList.add("empty"); cyB.appendChild(E("h4", null, "Bombay, at home")); cyB.appendChild(E("p", null, "Tap \"Meanwhile, at home\" to see what he could not see from Cyprus.")); }
+    $("#cyHome").disabled = cshown;
+    $("#cyNext").textContent = cs === cy.length - 1 ? "Back to moment 1" : "Next moment";
+  }
+  $("#cyHome").addEventListener("click", () => { cshown = true; renderCy(); });
+  $("#cyNext").addEventListener("click", () => { cs = (cs + 1) % cy.length; cshown = false; renderCy(); });
+  renderCy();
+
+  /* ---------- Room 8: pieces ---------- */
+  const piecesG = $("#pieces");
+  const targets = [[-232,-112,30],[-232,-4,-25],[-232,104,50],[232,-106,12],[232,6,-45],[232,112,35],[-62,-152,-20],[72,150,40]];
+  const tints = ["#6B1D1D","#8A3B1F","#B7791F","#6B1D1D","#8A3B1F","#B7791F","#6B1D1D","#8A3B1F"];
+  const secPath = (i, r0, r1) => {
+    const a0 = (i * 45 - 90 + 2) * Math.PI / 180, a1 = ((i + 1) * 45 - 90 - 2) * Math.PI / 180;
+    const p = (r, a) => (r * Math.cos(a)).toFixed(1) + " " + (r * Math.sin(a)).toFixed(1);
+    return "M" + p(r1, a0) + " A" + r1 + " " + r1 + " 0 0 1 " + p(r1, a1) + " L" + p(r0, a1) + " A" + r0 + " " + r0 + " 0 0 0 " + p(r0, a0) + " Z";
+  };
+  const piece = [];
+  let placed = 0;
+  for (let i = 0; i < 8; i++) {
+    const g = svgEl("g", {tabindex:"0", role:"button", "aria-label":"Piece " + (i + 1) + " of 8. Settle it."});
+    g.style.cursor = "pointer"; g.style.transition = reduce ? "none" : "transform .8s cubic-bezier(.2,.8,.2,1)";
+    const am = ((i + 0.5) * 45 - 90) * Math.PI / 180, cxp = 91 * Math.cos(am), cyp = 91 * Math.sin(am);
+    g.style.transformBox = "view-box"; g.style.transformOrigin = cxp.toFixed(1) + "px " + cyp.toFixed(1) + "px";
+    g.appendChild(svgEl("path", {d:secPath(i, 56, 126), fill:tints[i], stroke:"#FFFDF7", "stroke-width":2}));
+    const setScatter = () => { g.style.transform = "translate(" + (targets[i][0] - cxp).toFixed(1) + "px," + (targets[i][1] - cyp).toFixed(1) + "px) rotate(" + targets[i][2] + "deg)"; };
+    g.__scatter = setScatter; setScatter(); g.__done = false;
+    const settle = () => { if (g.__done) return; g.__done = true; g.style.transform = "translate(0px,0px) rotate(0deg)"; g.setAttribute("aria-label", "Piece " + (i + 1) + " is in place"); placed++; pieceUpdate(); };
+    g.__settle = settle;
+    g.addEventListener("click", settle);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); settle(); } });
+    piecesG.appendChild(g); piece.push(g);
+  }
+  function pieceUpdate(){
+    showPanel($("#piecePanel"), "Pieces in place: " + placed + " of 8", null, placed === 8 ? "The whole circle." : "Tap a piece, or the button.");
+    if (placed === 8) $("#silenceAfter").classList.remove("hidden");
+    $("#pieceNext").disabled = placed === 8;
+  }
+  $("#pieceNext").addEventListener("click", () => { const g = piece.find(p => !p.__done); if (g) g.__settle(); });
+  $("#pieceReset").addEventListener("click", () => { placed = 0; piece.forEach(g => { g.__done = false; g.__scatter(); g.setAttribute("aria-label", "Settle this piece"); }); $("#silenceAfter").classList.add("hidden"); pieceUpdate(); });
+
+  /* ---------- Room 9: bets ---------- */
+  const BETS = [
+    {h:"Bet 1 · The Reach steam iron", when:"Early 1980s, before the silence",
+     setup:"With three cousins you move from a new toothbrush factory to a steam iron. Moulds and tooling are capital heavy, and decisions are mostly ad hoc rather than scientific. The iron sells briskly at exhibitions in Bombay. Now you can take it to new cities through a distribution model: Hyderabad, Chennai, Delhi. Back it, or hold off?",
+     yes:"Back it", no:"Hold off",
+     out:["Customers began asking how servicing would work if the iron failed in the field. Complaints came in: some units overheated and melted their plastic casing. In the new cities they offered many colours, and each colour needed separate inventory, more capital and tighter logistics. ",{q:"It became clear that despite all efforts, we were incurring losses."}," The family would not risk further investment in new products."],
+     next:[{q:"I, on the other hand was at crossroads, uncertain and directionless."}," He told Premila they should consider returning to the USA. The next room is what happened instead."], p:"Book pages 52 and 56 to 57."},
+    {h:"Bet 2 · The packaging tape factory", when:"After the silence of 1984",
+     setup:"A friend of your cousin imports packaging tape. The plan: a factory at Palghar, 1.2 acres, about 12,000 sq ft, a project of around ₹85 lakh. The state finance corporation refuses to lend. The State Bank of India will, at a high rate. The coating machine will arrive nearly a year late, with interest piling up all the while. Back it?",
+     yes:"Back it", no:"Hold off",
+     out:["He backed it, and ran the factory himself: ",{q:"I travelled there four times a week, each trip taking nearly three hours one way"}," by train. They ran it for seven years. ",{q:"Cash flow had become a serious issue. Sales weren't growing and we didn't have enough funds to cover salaries."}," They sold the machinery and the land."],
+     next:["Through it all, the books stayed honest: ",{q:"no underreporting in excise or sales tax"},", and ",{q:"always supplying full 65-meter tape rolls, even when many competitors shortchanged"},". He also wrote: ",{q:"Returning to India gave me hands-on exposure to the world of manufacturing."}], p:"Book pages 58 to 60, 1, and the Prologue."},
+    {h:"Bet 3 · The export business", when:"After the factory closed",
+     setup:"A smaller bet, with fewer machines. With your brother Mukesh, export everyday Indian items: toothbrushes, shoe polish, combs. He sells in the USA, you source and pack in India. The factory loss is still on your books. Back it?",
+     yes:"Back it", no:"Hold off",
+     out:["It was practical and demand driven, and it helped stabilise his income. ",{q:"Over the years, I was able to gradually recover the financial losses we had incurred during the factory's closure."}],
+     next:[{q:"The business not only brought in steady earnings but also restored a sense of momentum and purpose."}," Later, their son Nimish joined in the final years of his studies."], p:"Book page 60."}
+  ];
+  const betsBox = $("#bets");
+  const betSum = E("p", { class: "src", id: "betSum", "aria-live": "polite" }, "Three bets to place.");
+  let betsDone = 0;
+  BETS.forEach(bt => {
+    const out = E("div", { class: "out hidden", "aria-live": "polite" },
+      E("h4", null, "What happened"), E("p", null, ...bt.out),
+      E("h4", null, "In his words, next"), E("p", null, ...bt.next),
+      E("p", { class: "src", style: "margin:0" }, bt.p));
+    const yes = E("button", { type: "button", class: "act" }, bt.yes), no = E("button", { type: "button", class: "ghost" }, bt.no);
+    const pick = which => { yes.disabled = true; no.disabled = true; (which ? yes : no).classList.add("picked"); out.classList.remove("hidden"); betsDone++; betSum.textContent = betsDone < 3 ? betsDone + " of 3 bets placed." : "He backed all three. Two lost money. He kept going."; };
+    yes.addEventListener("click", () => pick(true)); no.addEventListener("click", () => pick(false));
+    betsBox.appendChild(E("article", { class: "bet" }, E("h3", null, bt.h), E("p", { class: "when" }, bt.when), E("p", null, bt.setup), E("div", { class: "btns" }, yes, no), out));
+  });
+  betsBox.appendChild(betSum);
+
+  /* ---------- Room 10: giving back ---------- */
+  const dotsG2 = $("#dots"), dotArr = [];
+  for (let i = 0; i < 100; i++) {
+    const cx = 22 + (i % 20) * 19.5, cy2 = 24 + Math.floor(i / 20) * 20.5;
+    const c = svgEl("circle", {cx, cy:cy2, r:7, fill:"#FFFDF7", stroke: i < 25 ? "#6B1D1D" : "#8A7A66", "stroke-width": i < 25 ? 2.5 : 1.5});
+    c.style.transition = reduce ? "none" : "fill .3s ease";
+    dotsG2.appendChild(c); dotArr.push(c);
+  }
+  const guessBtns = Array.from(document.querySelectorAll("#guess button"));
+  guessBtns.forEach(b => b.addEventListener("click", () => {
+    const g = +b.dataset.g;
+    guessBtns.forEach(x => { x.disabled = true; if (x === b) x.classList.add("picked"); });
+    dotArr.forEach((c, i) => setTimeout(() => c.setAttribute("fill", i < 25 ? "#6B1D1D" : "#B7791F"), reduce ? 0 : i * 18));
+    const lead = g === 10000 ? "Spot on." : g === 2500 ? "That is what the team expected." : "Closer, but more came.";
+    showPanel($("#fairPanel"), "Nearly 10,000 came", null,
+      [lead + " ",{q:"While the team anticipated around 2,500 KVO attendees, nearly 10,000 participated."}],
+      "About 4,000 sat in the computer seminars: 35 stalls, over 50 seminars in four halls. 90 computers were donated, to be given to deserving members. Entry was free, paid for by donors. The volunteers rebuilt the seminar schedule on the spot to cope.");
+  }));
+  const gtabs = [
+    {label:"400 loans", build:p => { p.appendChild(E("h3", null, "Over 400 loan applications")); p.appendChild(E("p", null, "At KVO Seva Samaj he was one of those ",{q:"processing over 400 education loan applications"},". In a review of 275 loan-seekers, 140 were engineering students, about half. He writes: ",{q:"Let's stop thinking of education loans as liabilities."})); }},
+    {label:"₹1 crore", build:p => { p.appendChild(E("h3", null, "A fund in her name")); p.appendChild(E("p", null, "On Dr. Ela Dedhia's recommendation the family gave ₹1 crore to a fund for interest-free foreign education loans. It was launched as the ",{q:"Premila Laxmichand Kenia Women's Foreign Study Fund"},".")); }},
+    {label:"Quietly", build:p => { p.appendChild(E("h3", null, "Giving quietly")); p.appendChild(E("p", null, "He gives by a Vipassana rule: ",{q:"Let not the left hand know what the right hand gives."}," In that tradition no donation is ever publicised or named.")); }}
+  ];
+  makeTabs($("#giveTabs"), $("#givePanels"), gtabs, "give");
+
+  /* ---------- Room 11: after December 2017 ---------- */
+  const ltabs = [
+    {label:"December 2017", build:p => {
+      p.appendChild(E("h3", null, "The first thirty seconds"));
+      p.appendChild(E("p", null, "In December 2017 he lost his wife Premila in a tragic fire, along with 14 other lives. ",{q:"In those first 30 seconds, I absorbed the painful truth."}," He reminded himself: ",{q:"It is now the past. She will not return. I must continue to live in the present."}));
+      p.appendChild(E("p", null, "Two months later his father was gone too. He had lost interest in life without Premila, who had been his caregiver and companion. One memory stays with the family: Premila feeding him sev puri in the driveway of their old home. ",{q:"That image continues to bring us comfort."}));
+      p.appendChild(E("p", null, "He writes that ",{q:"her presence continues to live with us in many ways"},"."));
+    }},
+    {label:"The journey", build:p => {
+      p.appendChild(E("h3", null, "Thirteen days on the Buddha's path"));
+      p.appendChild(E("p", null, "He needed time and space. In 2018 he joined a 13-day Dhamma Yatra from Varanasi through Bihar and Nepal: thirty meditators, aged 30 to 76."));
+      const tg = E("ul", { class: "tags" }); ["Sarnath","Bodhgaya","Rajgir","Nalanda","Vaishali","Kesaria","Kushinagar","Lumbini","Kapilvastu","Sravasti"].forEach(n => tg.appendChild(E("li", null, n)));
+      p.appendChild(tg);
+      p.appendChild(E("p", { style: "margin-top:10px" }, "On a bus, a fellow traveller asked about his wife. ",{q:"The question touched a tender spot and a tear escaped."}," She opened up about her own pain. ",{q:"That bus ride marked the beginning of a deep, understanding friendship."}));
+    }},
+    {label:"Thirty days", build:p => {
+      p.appendChild(E("h3", null, "Thirty days, thirty meditators"));
+      p.appendChild(E("p", null, "24 December 2018 was Day Zero at the Titwala centre near Mumbai, the first 30-day course held there: 13 men and 17 women. When he hesitated, his teacher said: ",{q:"Just dive in. Dhamma will take care of the rest."}));
+      p.appendChild(E("p", null, "On the last day he made a list of 51 personal items he no longer needed, photographed it, and shared it with his family. Tap each number to let it go."));
+      const grid = E("div", { class: "items" }); let gone = 0;
+      const status = E("p", { class: "src", "aria-live": "polite" }, "Let go: 0 of 51");
+      const upd = () => { status.textContent = gone === 51 ? "All 51 let go. He calls this Aparigraha, the principle of letting go." : "Let go: " + gone + " of 51"; };
+      for (let i = 1; i <= 51; i++) { const b = E("button", { type: "button", class: "ghost", "aria-label": "Item " + i + ", let go" }, String(i)); b.addEventListener("click", () => { if (b.classList.contains("gone")) return; b.classList.add("gone"); b.disabled = true; gone++; upd(); }); grid.appendChild(b); }
+      p.appendChild(grid); p.appendChild(status);
+    }}
+  ];
+  makeTabs($("#lossTabs"), $("#lossPanels"), ltabs, "loss");
+
+  /* ---------- Room 12: Kutch ---------- */
+  const ktabs = [
+    {label:"1,500 trees", build:p => {
+      p.appendChild(E("h3", null, "Plant the grove"));
+      p.appendChild(E("p", null, "On four acres of cremation land at Baroi, his family ran a plantation drive: a survey of the land, sourcing saplings, a plan for long-term care. Tap to plant 100 saplings at a time."));
+      const svg = svgEl("svg", {viewBox:"0 0 400 200", class:"viz", role:"img", "aria-label":"A plot of land filling with young trees"});
+      svg.appendChild(svgEl("rect", {x:0, y:0, width:400, height:200, rx:12, fill:"#EFE3CB"}));
+      const trees = svgEl("g", {}); svg.appendChild(trees);
+      p.appendChild(svg);
+      let n = 0;
+      const status = E("p", { "aria-live": "polite", style: "margin-top:8px" }, "Saplings planted: 0 of 1,500");
+      const btn = E("button", { type: "button", class: "act" }, "Plant 100 saplings");
+      const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+      btn.addEventListener("click", () => {
+        if (n >= 15) return; n++;
+        for (let k = 0; k < 10; k++) { const cx = 14 + rnd() * 372, cy3 = 14 + rnd() * 172; trees.appendChild(svgEl("circle", {cx:cx.toFixed(1), cy:cy3.toFixed(1), r:(6 + rnd() * 4).toFixed(1), fill:(rnd() > .5 ? "#4F7A32" : "#6E8B3D")})); }
+        status.textContent = n < 15 ? "Saplings planted: " + (n * 100).toLocaleString("en-US") + " of 1,500" : "1,500 saplings, on four acres.";
+        if (n === 15) { btn.disabled = true; done.classList.remove("hidden"); }
+      });
+      const done = E("p", { class: "hidden" }, "That is what he did. Today they are tall, shady trees around a children's park and a walking track, ",{q:"a green lung and bird haven"},".");
+      p.appendChild(E("div", { class: "btns" }, btn)); p.appendChild(status); p.appendChild(done);
+    }},
+    {label:"Prem Kunj", build:p => {
+      p.appendChild(E("h3", { class: "gu" }, "પ્રેમ કુંજ"));
+      p.appendChild(E("p", null, "Opposite the old family bungalow in Baroi, he built another and named it Prem Kunj, ",{q:"honouring Premila and Bapuji, the two most loved members of our family"},", so that future generations can keep visiting Kutch in comfort."));
+      p.appendChild(E("p", null, "He visits three to four times a year. ",{q:"Kutch may seem austere, but it nourishes my soul like no other place on Earth."}));
+    }},
+    {label:"The last week of March", build:p => {
+      p.appendChild(E("h3", null, "A week reserved for the granddaughters"));
+      const info = E("div", { class: "card", "aria-live": "polite" }, E("p", null, "Tap a trip."));
+      p.appendChild(E("p", null, "From 2013, ",{q:"the last week of March every year"}," went to his two granddaughters: one trip a year, just the four of them with Premila. Soon the girls said: ",{q:"We want to go with Dadaji and Dadi, Mumma and Papa are not allowed!"}," They managed four trips."));
+      const trips = [
+        ["Kerala", "The first trip. A night on a traditional houseboat in the calm backwaters of Alleppey, fresh coconut water and beach walks."],
+        ["Mauritius", "The first international trip with the girls. He went paragliding and tried an underwater sea walk, both new to him."],
+        ["North Gujarat and the Rann", "A slideshow on saving the Little Rann of Kutch from development, Gondal's vintage car collection, Somnath, and street food in Rajkot."],
+        ["Jordan", "More history and a lot of walking. Petra, the ancient rose red city carved into rock, and the Dead Sea."]
+      ];
+      const bx = E("div", { class: "btns" });
+      trips.forEach(t => { const b = E("button", { class: "chip", type: "button", "aria-pressed": "false" }, t[0]); b.addEventListener("click", () => { bx.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); clear(info); info.appendChild(E("h4", null, t[0])); info.appendChild(E("p", null, t[1])); }); bx.appendChild(b); });
+      p.appendChild(bx); p.appendChild(E("div", { style: "margin-top:10px" }, info));
+    }},
+    {label:"One Kutchi word", build:p => {
+      p.appendChild(E("h3", { class: "gu" }, "ગભરુ"));
+      p.appendChild(E("p", null, "Gabhru is a Kutchi word for a newborn, a boy or a girl. His 89-year-young Umima used it with his six-month-old granddaughter. ",{q:"The sound of this word, which I hadn't heard in so many years, stirred something deep within me."}," It brought back a cascade of Baroi memories: his schoolmaster, the kulfi seller and more."));
+      p.appendChild(E("p", null, "Gabhru, he writes, embodies innocence. Someone summed up the baby's arrival: how much more the family laughs and smiles, ",{q:"smiles per hour"},"."));
+    }}
+  ];
+  makeTabs($("#kutchTabs"), $("#kutchPanels"), ktabs, "kutch");
+
+  const topAnchor = document.createElement("a"); topAnchor.id = "top"; document.body.insertBefore(topAnchor, document.body.firstChild);
+  document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); const w = $(".walkhead"); if (w) w.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); }));
+})();
+</script>
+</body>
+</html>
